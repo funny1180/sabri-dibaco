@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Journalism | Senior Sabri Dibako - Media Professional</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background: #0A1F1A;
+            color: #E8F0EA;
+            overflow-x: hidden;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-dark: #0A1F1A;
+            --bg-darker: #051510;
+            --bg-card: rgba(10, 31, 26, 0.85);
+            --primary-green: #2E7D64;
+            --primary-green-dark: #236B54;
+            --text-light: #E8F0EA;
+            --text-muted: #B8C5BE;
+            --border-glow: rgba(46, 125, 100, 0.4);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(5, 21, 16, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-glow);
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white !important;
+        }
+
+        .navbar-brand span {
+            color: var(--primary-green);
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 0.75rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-green) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-green);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 70%;
+        }
+
+        /* Hamburger Menu Styling */
+        .navbar-toggler {
+            border: none;
+            padding: 0;
+            width: 45px;
+            height: 45px;
+            background: rgba(46, 125, 100, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+            outline: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: none;
+            position: relative;
+            width: 28px;
+            height: 2px;
+            background: var(--primary-green);
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler-icon::before,
+        .navbar-toggler-icon::after {
+            content: '';
+            position: absolute;
+            width: 28px;
+            height: 2px;
+            background: var(--primary-green);
+            transition: all 0.3s ease;
+            left: 0;
+        }
+
+        .navbar-toggler-icon::before {
+            top: -8px;
+        }
+
+        .navbar-toggler-icon::after {
+            bottom: -8px;
+        }
+
+        .navbar-toggler.collapsed .navbar-toggler-icon {
+            background: var(--primary-green);
+        }
+
+        /* Mobile Menu Animation */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(5, 21, 16, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 80px 2rem 2rem;
+                transition: right 0.4s ease;
+                z-index: 999;
+                border-left: 1px solid var(--border-glow);
+            }
+            
+            .navbar-collapse.show {
+                right: 0;
+            }
+            
+            .navbar-nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-link {
+                font-size: 1.2rem;
+                padding: 0.8rem 0;
+                display: inline-block;
+            }
+            
+            .navbar-toggler {
+                position: relative;
+                z-index: 1001;
+            }
+            
+            .navbar-toggler.active .navbar-toggler-icon {
+                background: transparent;
+            }
+            
+            .navbar-toggler.active .navbar-toggler-icon::before {
+                transform: rotate(45deg);
+                top: 0;
+            }
+            
+            .navbar-toggler.active .navbar-toggler-icon::after {
+                transform: rotate(-45deg);
+                bottom: 0;
+            }
+        }
+
+        /* Page Header */
+        .page-header {
+            height: 50vh;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0A1F1A 0%, #051510 100%);
+        }
+
+        .page-header .container {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .page-header h1 span {
+            color: var(--primary-green);
+        }
+
+        .page-header .lead {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .btn-green {
+            background: var(--primary-green);
+            color: #0A1F1A;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-green:hover {
+            background: var(--primary-green-dark);
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        .btn-outline-green {
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline-green:hover {
+            background: var(--primary-green);
+            color: #0A1F1A;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-alt {
+            background: rgba(5, 21, 16, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        .text-center .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Experience Cards */
+        .exp-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exp-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-green);
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-green);
+        }
+
+        .exp-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(46, 125, 100, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .exp-icon i {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+        }
+
+        .exp-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-green);
+        }
+
+        .exp-card h4 {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .exp-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .badge-date {
+            display: inline-block;
+            background: rgba(46, 125, 100, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-top: 1rem;
+            color: var(--primary-green);
+        }
+
+        /* Stats */
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--border-glow);
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+        }
+
+        /* Media Platforms */
+        .platform-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+        }
+
+        .platform-card i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .platform-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .platform-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Social Icons */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(46, 125, 100, 0.15);
+            border-radius: 50%;
+            color: var(--primary-green);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin: 0 0.4rem;
+            border: 1px solid var(--border-glow);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-green);
+            color: #0A1F1A;
+            transform: translateY(-4px);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #25D366;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 5px 30px rgba(37, 211, 102, 0.7); }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-darker);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-glow);
+        }
+
+        .whatsapp-link {
+            color: var(--primary-green);
+            text-decoration: none;
+        }
+
+        .whatsapp-link:hover {
+            color: #25D366;
+        }
+
+        /* Particles Background */
+        .particles-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .navbar { padding: 0.8rem 1rem; }
+            .section { padding: 60px 0; }
+            .stat-number { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Senior <span>Sabri Dibako</span></a>
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="academic.html">Academic</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="journalism.html">Journalism</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="companies.html">Companies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-header">
+        <div class="particles-bg" id="particlesBg"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <h1>Journalism & <span>Media Career</span></h1>
+                    <p class="lead">Over a decade of experience in broadcast, print, and digital journalism</p>
+                    <div class="mt-4">
+                        <a href="#experience" class="btn-green me-3">My Experience</a>
+                        <a href="portfolio.html" class="btn-outline-green">View Portfolio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-box"><div class="stat-number">10+</div><div>Years Experience</div></div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-box"><div class="stat-number">500+</div><div>Broadcasts</div></div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-box"><div class="stat-number">1000+</div><div>Articles Written</div></div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-box"><div class="stat-number">50+</div><div>Interviews</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Experience -->
+    <section id="experience" class="section section-alt">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="section-title">Professional Experience</h2>
+                <p class="lead">Key roles and responsibilities throughout my career</p>
+            </div>
+            <div class="row mt-5 g-4">
+                <div class="col-md-6" data-aos="fade-right" data-aos-delay="100">
+                    <div class="exp-card">
+                        <div class="exp-icon"><i class="fas fa-microphone-alt"></i></div>
+                        <h3>Broadcast Journalist & Host</h3>
+                        <h4>Anisa FM | 2019 - Present</h4>
+                        <p>Host daily morning news programs, conduct live interviews with public figures, cover breaking news, and lead special investigative segments. Developed audience engagement strategies that increased listenership by 40%.</p>
+                        <span class="badge-date"><i class="fas fa-calendar-alt me-1"></i> 6+ Years</span>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="exp-card">
+                        <div class="exp-icon"><i class="fas fa-newspaper"></i></div>
+                        <h3>Senior Journalist & Investigative Editor</h3>
+                        <h4>No. 1 Citizen Newspaper | 2020 - Present</h4>
+                        <p>Lead investigative reporting unit, mentor junior journalists, coordinate coverage of major national stories, and edit feature articles. Published over 200 articles including award-winning investigative series.</p>
+                        <span class="badge-date"><i class="fas fa-calendar-alt me-1"></i> 5+ Years</span>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-right" data-aos-delay="300">
+                    <div class="exp-card">
+                        <div class="exp-icon"><i class="fas fa-tv"></i></div>
+                        <h3>Contributing Reporter</h3>
+                        <h4>SSBC - South Sudan Broadcasting | 2022 - Present</h4>
+                        <p>Provide expert commentary on political and social issues, contribute to news coverage, and participate in special documentary projects highlighting development in South Sudan.</p>
+                        <span class="badge-date"><i class="fas fa-calendar-alt me-1"></i> 3+ Years</span>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left" data-aos-delay="400">
+                    <div class="exp-card">
+                        <div class="exp-icon"><i class="fas fa-pen-fancy"></i></div>
+                        <h3>Columnist & Feature Writer</h3>
+                        <h4>The Dawn Newspaper | 2018 - 2023</h4>
+                        <p>Wrote weekly columns on media ethics, social issues, and youth development. Featured stories recognized for their depth and impact on community discourse.</p>
+                        <span class="badge-date"><i class="fas fa-calendar-alt me-1"></i> 5 Years</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Platforms -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="section-title">Media Platforms</h2>
+                <p class="lead">Where my work has been featured</p>
+            </div>
+            <div class="row mt-5 g-3">
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="platform-card">
+                        <i class="fas fa-microphone-alt"></i>
+                        <h4>Anisa FM</h4>
+                        <p>Broadcast Host & News Analyst</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="platform-card">
+                        <i class="fas fa-newspaper"></i>
+                        <h4>Citizen News</h4>
+                        <p>Senior Investigative Journalist</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="platform-card">
+                        <i class="fas fa-tv"></i>
+                        <h4>SSBC</h4>
+                        <p>Contributing Reporter</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="platform-card">
+                        <i class="fas fa-globe"></i>
+                        <h4>Reuters</h4>
+                        <p>Freelance Contributor</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="platform-card">
+                        <i class="fas fa-radio"></i>
+                        <h4>Eye Radio</h4>
+                        <p>News Analyst</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="350">
+                    <div class="platform-card">
+                        <i class="fas fa-podcast"></i>
+                        <h4>Media Matters</h4>
+                        <p>Podcast Host</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="platform-card">
+                        <i class="fas fa-video"></i>
+                        <h4>Al Jazeera</h4>
+                        <p>Field Correspondent</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="450">
+                    <div class="platform-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Africa News</h4>
+                        <p>Contributing Analyst</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Areas of Expertise -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="section-title">Areas of Expertise</h2>
+                <p class="lead">Specialized skills in journalism and media</p>
+            </div>
+            <div class="row mt-5 g-4">
+                <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+                    <div class="exp-card" style="text-align: center;">
+                        <div class="exp-icon mx-auto"><i class="fas fa-search"></i></div>
+                        <h3>Investigative Journalism</h3>
+                        <p>In-depth research, source protection, data analysis, and uncovering stories that matter to communities.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="flip-up" data-aos-delay="200">
+                    <div class="exp-card" style="text-align: center;">
+                        <div class="exp-icon mx-auto"><i class="fas fa-microphone-alt"></i></div>
+                        <h3>Broadcast Presentation</h3>
+                        <p>Live reporting, interview techniques, voice training, and engaging on-air delivery across radio and television.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="flip-right" data-aos-delay="300">
+                    <div class="exp-card" style="text-align: center;">
+                        <div class="exp-icon mx-auto"><i class="fas fa-futbol"></i></div>
+                        <h3>Sports Journalism</h3>
+                        <p>Match analysis, player interviews, tactical breakdowns, and coverage of local and international sports.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="flip-left" data-aos-delay="400">
+                    <div class="exp-card" style="text-align: center;">
+                        <div class="exp-icon mx-auto"><i class="fas fa-edit"></i></div>
+                        <h3>Editorial Management</h3>
+                        <p>Content strategy, copy editing, team leadership, and quality control for print and digital publications.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="flip-up" data-aos-delay="500">
+                    <div class="exp-card" style="text-align: center;">
+                        <div class="exp-icon mx-auto"><i class="fas fa-chart-line"></i></div>
+                        <h3>Media Analysis</h3>
+                        <p>Trend analysis, audience engagement metrics, and strategic content development for media organizations.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="flip-right" data-aos-delay="600">
+                    <div class="exp-card" style="text-align: center;">
+                        <div class="exp-icon mx-auto"><i class="fas fa-users"></i></div>
+                        <h3>Community Engagement</h3>
+                        <p>Connecting with audiences, grassroots storytelling, and amplifying community voices through media.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notable Coverage -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="section-title">Notable Coverage</h2>
+                <p class="lead">Stories that made an impact</p>
+            </div>
+            <div class="row mt-5 g-4">
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-box">
+                        <i class="fas fa-water fa-2x mb-3" style="color: var(--primary-green);"></i>
+                        <h4>Voices of the Nile Series</h4>
+                        <p>Investigative series on water scarcity affecting communities along the Nile River. Recognized for its impact on policy discussions.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-box">
+                        <i class="fas fa-gavel fa-2x mb-3" style="color: var(--primary-green);"></i>
+                        <h4>Youth in Politics</h4>
+                        <p>Comprehensive coverage of youth participation in governance, featuring interviews with young leaders across East Africa.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-box">
+                        <i class="fas fa-futbol fa-2x mb-3" style="color: var(--primary-green);"></i>
+                        <h4>South Sudan Sports Revolution</h4>
+                        <p>Exclusive coverage of South Sudan's basketball team qualifying for the Olympics and the rise of football across the nation.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-box">
+                        <i class="fas fa-hand-holding-heart fa-2x mb-3" style="color: var(--primary-green);"></i>
+                        <h4>Community Resilience Stories</h4>
+                        <p>Documentary series highlighting communities rebuilding after conflict, featured on regional networks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="row justify-content-center text-center" data-aos="zoom-in">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Let's Tell Your Story</h2>
+                    <p class="lead">Available for media projects, collaborations, and speaking engagements</p>
+                    <p class="mb-4">Whether you need investigative reporting, sports analysis, or media consulting, I'm here to help.</p>
+                    <a href="index.html#contact" class="btn-green btn-lg">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="mb-4">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p><i class="fas fa-phone me-2"></i> <a href="https://wa.me/211920141949" class="whatsapp-link" target="_blank">+211 920 141 949</a> | <i class="fas fa-envelope me-2"></i> dibacosabr@gmail.com</p>
+            <p><i class="fas fa-map-marker-alt me-2"></i> Based in Juba, South Sudan</p>
+            <p>&copy; 2026 Senior Sabri Dibako. All rights reserved.</p>
+            <small>Investigative Journalist | Media Consultant | Storyteller | Voice of Change</small>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/211920141949" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script>
+        AOS.init({ duration: 800, once: false, mirror: true, offset: 50 });
+
+        function initParticles() {
+            const container = document.querySelector('.particles-bg');
+            if (!container || typeof THREE === 'undefined') return;
+            const width = container.clientWidth, height = container.clientHeight;
+            if (width === 0 || height === 0) return;
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true });
+            renderer.setSize(width, height);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+            const positions = new Float32Array(500 * 3);
+            for (let i = 0; i < 500; i++) {
+                positions[i*3] = (Math.random() - 0.5) * 25;
+                positions[i*3+1] = (Math.random() - 0.5) * 15;
+                positions[i*3+2] = (Math.random() - 0.5) * 15 - 5;
+            }
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const particles = new THREE.Points(geometry, new THREE.PointsMaterial({ color: 0x2E7D64, size: 0.07, transparent: true, opacity: 0.4 }));
+            scene.add(particles);
+            camera.position.z = 8;
+            function animate() {
+                requestAnimationFrame(animate);
+                particles.rotation.y += 0.002;
+                particles.rotation.x += 0.001;
+                renderer.render(scene, camera);
+            }
+            animate();
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+        setTimeout(initParticles, 200);
+
+        const toggler = document.querySelector('.navbar-toggler');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        if (toggler) {
+            toggler.addEventListener('click', function() { this.classList.toggle('active'); });
+        }
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navbarCollapse.classList.contains('show')) {
+                    toggler.click();
+                    toggler.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

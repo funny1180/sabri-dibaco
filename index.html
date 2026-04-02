@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Senior Sabri Dibako | Journalist & Media Professional</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background: #0A1F1A;
+            color: #E8F0EA;
+            overflow-x: hidden;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-dark: #0A1F1A;
+            --bg-darker: #051510;
+            --bg-card: rgba(10, 31, 26, 0.85);
+            --primary-green: #2E7D64;
+            --primary-green-dark: #236B54;
+            --text-light: #E8F0EA;
+            --text-muted: #B8C5BE;
+            --border-glow: rgba(46, 125, 100, 0.4);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(5, 21, 16, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-glow);
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white !important;
+        }
+
+        .navbar-brand span {
+            color: var(--primary-green);
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 0.75rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-green) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-green);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 70%;
+        }
+
+        /* Hamburger Menu Styling */
+        .navbar-toggler {
+            border: none;
+            padding: 0;
+            width: 45px;
+            height: 45px;
+            background: rgba(46, 125, 100, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+            outline: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: none;
+            position: relative;
+            width: 28px;
+            height: 2px;
+            background: var(--primary-green);
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler-icon::before,
+        .navbar-toggler-icon::after {
+            content: '';
+            position: absolute;
+            width: 28px;
+            height: 2px;
+            background: var(--primary-green);
+            transition: all 0.3s ease;
+            left: 0;
+        }
+
+        .navbar-toggler-icon::before {
+            top: -8px;
+        }
+
+        .navbar-toggler-icon::after {
+            bottom: -8px;
+        }
+
+        .navbar-toggler.collapsed .navbar-toggler-icon {
+            background: var(--primary-green);
+        }
+
+        .navbar-toggler.collapsed .navbar-toggler-icon::before,
+        .navbar-toggler.collapsed .navbar-toggler-icon::after {
+            background: var(--primary-green);
+        }
+
+        /* Mobile Menu Animation */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(5, 21, 16, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 80px 2rem 2rem;
+                transition: right 0.4s ease;
+                z-index: 999;
+                border-left: 1px solid var(--border-glow);
+            }
+            
+            .navbar-collapse.show {
+                right: 0;
+            }
+            
+            .navbar-nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-link {
+                font-size: 1.2rem;
+                padding: 0.8rem 0;
+                display: inline-block;
+            }
+            
+            .nav-link::after {
+                bottom: 0;
+            }
+            
+            .navbar-toggler {
+                position: relative;
+                z-index: 1001;
+            }
+            
+            .navbar-toggler.active .navbar-toggler-icon {
+                background: transparent;
+            }
+            
+            .navbar-toggler.active .navbar-toggler-icon::before {
+                transform: rotate(45deg);
+                top: 0;
+            }
+            
+            .navbar-toggler.active .navbar-toggler-icon::after {
+                transform: rotate(-45deg);
+                bottom: 0;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero-slide {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        /* First slide remains large and centered, without excessive zoom crop */
+        .hero-slide.hero-slide-main {
+            background-size: 110% auto;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-color: #0A1F1A;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 31, 26, 0.85) 0%, rgba(5, 21, 16, 0.75) 100%);
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%);
+            z-index: 10;
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-green);
+        }
+
+        .hero-content .rotating-text {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            min-height: 70px;
+        }
+
+        .hero-content .rotating-text .typed-word {
+            color: var(--primary-green);
+            border-right: 3px solid var(--primary-green);
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: var(--primary-green); }
+        }
+
+        .hero-content .lead {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 20;
+        }
+
+        .hero-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-dot.active {
+            background: var(--primary-green);
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        /* Buttons */
+        .btn-green {
+            background: var(--primary-green);
+            color: #0A1F1A;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-green:hover {
+            background: var(--primary-green-dark);
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        .btn-outline-green {
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline-green:hover {
+            background: var(--primary-green);
+            color: #0A1F1A;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-alt {
+            background: rgba(5, 21, 16, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: var(--primary-green);
+        }
+
+        .text-center .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Cards */
+        .card-service {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            height: 100%;
+            text-align: center;
+        }
+
+        .card-service:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-green);
+        }
+
+        .card-service i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Stats */
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--border-glow);
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+        }
+
+        .badge-green {
+            background: var(--primary-green);
+            color: #0A1F1A;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Logo Marquee */
+        .logo-marquee {
+            width: 100%;
+            overflow: hidden;
+            background: var(--bg-card);
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-glow);
+            border-bottom: 1px solid var(--border-glow);
+        }
+
+        .logo-track {
+            display: flex;
+            animation: scroll-left 25s linear infinite;
+            gap: 3rem;
+        }
+
+        .logo-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .logo-item {
+            flex-shrink: 0;
+            min-width: 140px;
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .logo-item:hover {
+            transform: scale(1.05);
+            background: rgba(46, 125, 100, 0.15);
+        }
+
+        .logo-item i {
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-item span {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Social Icons */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(46, 125, 100, 0.15);
+            border-radius: 50%;
+            color: var(--primary-green);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin: 0 0.4rem;
+            border: 1px solid var(--border-glow);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-green);
+            color: #0A1F1A;
+            transform: translateY(-4px);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #25D366;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 5px 30px rgba(37, 211, 102, 0.7); }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-darker);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-glow);
+        }
+
+        .whatsapp-link {
+            color: var(--primary-green);
+            text-decoration: none;
+        }
+
+        .whatsapp-link:hover {
+            color: #25D366;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .hero-content .rotating-text { font-size: 1.2rem; }
+            .hero-content { left: 5%; right: 5%; max-width: 90%; }
+            .section-title { font-size: 1.8rem; }
+            .section { padding: 60px 0; }
+            .stat-number { font-size: 1.8rem; }
+            .logo-item { min-width: 110px; }
+            .logo-item i { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Senior <span>Sabri Dibako</span></a>
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="academic.html">Academic</a></li>
+                    <li class="nav-item"><a class="nav-link" href="journalism.html">Journalism</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="companies.html">Companies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-slider" id="heroSlider">
+                <div class="hero-slide hero-slide-main" style="background-image: url('master-dibako.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('https://picsum.photos/id/20/1920/1080');"></div>
+                <div class="hero-slide" style="background-image: url('https://picsum.photos/id/42/1920/1080');"></div>
+            </div>
+            <div class="hero-content">
+                <h1>Senior <span>Sabri Dibako</span></h1>
+                <div class="rotating-text">
+                    <span class="typed-word" id="typedWord">Investigative Journalist</span>
+                </div>
+                <p class="lead">Award-winning journalist dedicated to telling stories that matter with integrity and purpose. Experienced in broadcast, print, and digital media.</p>
+                <a href="index.html#contact" class="btn-green me-3">Get in Touch</a>
+                <a href="portfolio.html" class="btn-outline-green">View Portfolio</a>
+            </div>
+            <div class="hero-dots" id="heroDots">
+                <div class="hero-dot active"></div>
+                <div class="hero-dot"></div>
+                <div class="hero-dot"></div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="section">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="stat-box"><div class="stat-number">50+</div><div>Published Articles</div></div>
+                    </div>
+                    <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="stat-box"><div class="stat-number">15+</div><div>Media Outlets</div></div>
+                    </div>
+                    <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="stat-box"><div class="stat-number">8+</div><div>Awards</div></div>
+                    </div>
+                    <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+                        <div class="stat-box"><div class="stat-number">Master's</div><div>Degree Holder</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section section-alt">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <h2 class="section-title">About Me</h2>
+                        <p class="lead">Journalist, Media Professional, and Sports Analyst dedicated to telling stories that matter.</p>
+                        <p>I am Senior Sabri Dibako, a passionate journalist and media professional. My journey began with a simple belief: every story deserves to be told with integrity and purpose.</p>
+                        <p class="mt-3">I have worked with <strong>Anisa FM</strong> and <strong>No. 1 Citizen Newspaper</strong>, gaining extensive experience in broadcast journalism and print media. I also provide online sports analysis and post updates about sports both locally and internationally.</p>
+                        <p class="mt-3">I hold a <strong>Bachelor's Degree in Philosophy</strong> from <strong>Catholic University of Eastern Africa, Nairobi, Kenya</strong>, and a <strong>Master's Degree in Education Management and Planning</strong> from <strong>Nkumba University, Uganda</strong>.</p>
+                        <a href="index.html#about" class="btn-green mt-4">Read More</a>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <div class="card-service">
+                            <i class="fas fa-quote-left fa-3x mb-3"></i>
+                            <h3>My Philosophy</h3>
+                            <p>"Journalism is not just about reporting facts—it's about giving voice to the voiceless, holding power accountable, and telling stories that inspire change."</p>
+                            <div class="mt-3">
+                                <span class="badge-green">Integrity First</span>
+                                <span class="badge-green ms-2">Truth Matters</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- Logo Marquee -->
+        <div class="logo-marquee">
+            <div class="logo-track">
+                <div class="logo-item"><i class="fas fa-newspaper"></i><span>No.1 Citizen Newspaper</span></div>
+                <div class="logo-item"><i class="fas fa-microphone-alt"></i><span>Anisa FM</span></div>
+                <div class="logo-item"><i class="fas fa-tv"></i><span>SSBC</span></div>
+                <div class="logo-item"><i class="fas fa-newspaper"></i><span>The Dawn</span></div>
+                <div class="logo-item"><i class="fas fa-radio"></i><span>Eye Radio</span></div>
+                <div class="logo-item"><i class="fas fa-globe"></i><span>Reuters</span></div>
+                <div class="logo-item"><i class="fas fa-video"></i><span>Al Jazeera</span></div>
+                <div class="logo-item"><i class="fas fa-pen-fancy"></i><span>Juba Monitor</span></div>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <section class="section">
+            <div class="container">
+                <div class="text-center" data-aos="fade-up">
+                    <h2 class="section-title">What I Do</h2>
+                    <p class="lead">Professional services and expertise</p>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4" data-aos="flip-left" data-aos-delay="100">
+                        <div class="card-service">
+                            <i class="fas fa-newspaper fa-3x mb-3"></i>
+                            <h4>Investigative Journalism</h4>
+                            <p>In-depth research and reporting on critical issues affecting communities</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4" data-aos="flip-up" data-aos-delay="200">
+                        <div class="card-service">
+                            <i class="fas fa-microphone-alt fa-3x mb-3"></i>
+                            <h4>Broadcast Journalism</h4>
+                            <p>Professional radio and television broadcasting with engaging presentation style</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4" data-aos="flip-right" data-aos-delay="300">
+                        <div class="card-service">
+                            <i class="fas fa-futbol fa-3x mb-3"></i>
+                            <h4>Sports Analysis</h4>
+                            <p>Expert analysis of local and international football and basketball</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="text-center" data-aos="fade-up">
+                    <h2 class="section-title">What People Say</h2>
+                    <p class="lead">Trusted by media professionals worldwide</p>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-service">
+                            <i class="fas fa-quote-left fa-2x mb-3" style="color: var(--primary-green);"></i>
+                            <p>"Sabri's analysis of local and international football is unmatched. His insights have transformed our coverage."</p>
+                            <h5 class="mt-3">— Basoldo</h5>
+                            <small>Arsenal fan </small>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card-service">
+                            <i class="fas fa-quote-left fa-2x mb-3" style="color: var(--primary-green);"></i>
+                            <p>"A true professional who delivers excellence every time. Sabri's dedication to journalism is inspiring."</p>
+                            <h5 class="mt-3">— DK</h5>
+                            <small>United fan</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card-service">
+                            <i class="fas fa-quote-left fa-2x mb-3" style="color: var(--primary-green);"></i>
+                            <p>"The most dedicated journalist I've worked with. His passion for storytelling is inspiring."</p>
+                            <h5 class="mt-3">— Sakabeyo</h5>
+                            <small> Journalist</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section section-alt">
+            <div class="container">
+                <div class="text-center" data-aos="fade-up">
+                    <h2 class="section-title">Contact</h2>
+                    <p class="lead">Get in touch for collaborations, interviews, or media enquiries.</p>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-lg-5" data-aos="fade-right">
+                        <div class="card-service text-start" style="background: rgba(10, 31, 26, 0.85); border: 1px solid rgba(46, 125, 100, 0.4); border-radius: 20px; padding: 1.5rem;">
+                            <h4>Contact Details</h4>
+                            <p><strong>Email:</strong> <a href="mailto:dibacosabr@gmail.com">dibacosabr@gmail.com</a></p>
+                            <p><strong>WhatsApp:</strong> <a href="https://wa.me/211920141949" target="_blank">+211 920 141 949</a></p>
+                            <p><strong>Location:</strong> Juba, South Sudan</p>
+                            <p><strong>Affiliations:</strong> No.1 Citizen Newspaper, Anisa FM, SSBC</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-7" data-aos="fade-left">
+                        <div class="contact-form" style="background: rgba(10, 31, 26, 0.85); border: 1px solid rgba(46, 125, 100, 0.4); border-radius: 20px; padding: 1.5rem;">
+                            <h4>Send a Message</h4>
+                            <form id="contactForm">
+                                <div class="mb-3"><input type="text" id="name" class="form-control" placeholder="Your Name" required></div>
+                                <div class="mb-3"><input type="email" id="email" class="form-control" placeholder="Your Email" required></div>
+                                <div class="mb-3"><input type="text" id="subject" class="form-control" placeholder="Subject" required></div>
+                                <div class="mb-3"><textarea id="message" class="form-control" rows="5" placeholder="Message" required></textarea></div>
+                                <button type="submit" class="btn-green w-100">Send Message</button>
+                            </form>
+                            <small class="text-muted d-block mt-2">Your email client will open automatically with the message prefilled.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="mb-4">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p><i class="fas fa-phone me-2"></i> <a href="https://wa.me/211920141949" class="whatsapp-link" target="_blank">+211 920 141 949</a> | <i class="fas fa-envelope me-2"></i> dibacosabr@gmail.com</p>
+            <p><i class="fas fa-map-marker-alt me-2"></i> Based in Juba, South Sudan</p>
+            <p>&copy; 2026 Senior Sabri Dibako. All rights reserved.</p>
+            <small>Investigative Journalist | Media Consultant | Storyteller | Voice of Change</small>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/211920141949" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({ duration: 800, once: false, mirror: true, offset: 50 });
+
+        // Hero Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.hero-dot');
+        const slider = document.getElementById('heroSlider');
+
+        if (slides.length > 1 && slider) {
+            function goToSlide(index) {
+                currentSlide = index;
+                slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+                dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+            }
+            function nextSlide() { currentSlide = (currentSlide + 1) % slides.length; goToSlide(currentSlide); }
+            dots.forEach((dot, index) => dot.addEventListener('click', () => goToSlide(index)));
+            setInterval(nextSlide, 5000);
+        }
+
+        // Rotating Text
+        const rotatingWords = ["Investigative Journalist", "Media Professional", "Storyteller", "Sports Analyst"];
+        let wordIndex = 0;
+        const typedWord = document.getElementById('typedWord');
+        if (typedWord) {
+            setInterval(() => {
+                wordIndex = (wordIndex + 1) % rotatingWords.length;
+                typedWord.style.opacity = '0';
+                setTimeout(() => {
+                    typedWord.textContent = rotatingWords[wordIndex];
+                    typedWord.style.opacity = '1';
+                }, 200);
+            }, 3000);
+        }
+
+        // Hamburger Menu Toggle Animation
+        const toggler = document.querySelector('.navbar-toggler');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        
+        if (toggler) {
+            toggler.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        }
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navbarCollapse.classList.contains('show')) {
+                    toggler.click();
+                    toggler.classList.remove('active');
+                }
+            });
+        });
+
+        // Contact form submit (mailto)
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const subject = document.getElementById('subject').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (!name || !email || !subject || !message) {
+                    alert('Please fill all required fields.');
+                    return;
+                }
+
+                const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${encodeURIComponent(message)}`;
+                const mailtoLink = `mailto:dibacosabr@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+                window.location.href = mailtoLink;
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>About | Senior Sabri Dibako - Journalist & Media Professional</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background: #0A1F1A;
+            color: #E8F0EA;
+            overflow-x: hidden;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-dark: #0A1F1A;
+            --bg-darker: #051510;
+            --bg-card: rgba(10, 31, 26, 0.85);
+            --primary-green: #2E7D64;
+            --primary-green-dark: #236B54;
+            --text-light: #E8F0EA;
+            --text-muted: #B8C5BE;
+            --border-glow: rgba(46, 125, 100, 0.4);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(5, 21, 16, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-glow);
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white !important;
+        }
+
+        .navbar-brand span {
+            color: var(--primary-green);
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 0.75rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-green) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-green);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 70%;
+        }
+
+        /* Hamburger Menu Styling */
+        .navbar-toggler {
+            border: none;
+            padding: 0;
+            width: 45px;
+            height: 45px;
+            background: rgba(46, 125, 100, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+            outline: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: none;
+            position: relative;
+            width: 28px;
+            height: 2px;
+            background: var(--primary-green);
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler-icon::before,
+        .navbar-toggler-icon::after {
+            content: '';
+            position: absolute;
+            width: 28px;
+            height: 2px;
+            background: var(--primary-green);
+            transition: all 0.3s ease;
+            left: 0;
+        }
+
+        .navbar-toggler-icon::before {
+            top: -8px;
+        }
+
+        .navbar-toggler-icon::after {
+            bottom: -8px;
+        }
+
+        .navbar-toggler.collapsed .navbar-toggler-icon {
+            background: var(--primary-green);
+        }
+
+        .navbar-toggler.collapsed .navbar-toggler-icon::before,
+        .navbar-toggler.collapsed .navbar-toggler-icon::after {
+            background: var(--primary-green);
+        }
+
+        /* Mobile Menu Animation */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(5, 21, 16, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 80px 2rem 2rem;
+                transition: right 0.4s ease;
+                z-index: 999;
+                border-left: 1px solid var(--border-glow);
+            }
+            
+            .navbar-collapse.show {
+                right: 0;
+            }
+            
+            .navbar-nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-link {
+                font-size: 1.2rem;
+                padding: 0.8rem 0;
+                display: inline-block;
+            }
+            
+            .nav-link::after {
+                bottom: 0;
+            }
+            
+            .navbar-toggler {
+                position: relative;
+                z-index: 1001;
+            }
+            
+            .navbar-toggler.active .navbar-toggler-icon {
+                background: transparent;
+            }
+            
+            .navbar-toggler.active .navbar-toggler-icon::before {
+                transform: rotate(45deg);
+                top: 0;
+            }
+            
+            .navbar-toggler.active .navbar-toggler-icon::after {
+                transform: rotate(-45deg);
+                bottom: 0;
+            }
+        }
+
+        /* Page Header */
+        .page-header {
+            height: 50vh;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0A1F1A 0%, #051510 100%);
+        }
+
+        .page-header .container {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .page-header h1 span {
+            color: var(--primary-green);
+        }
+
+        .page-header .lead {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .btn-green {
+            background: var(--primary-green);
+            color: #0A1F1A;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-green:hover {
+            background: var(--primary-green-dark);
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        .btn-outline-green {
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline-green:hover {
+            background: var(--primary-green);
+            color: #0A1F1A;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-alt {
+            background: rgba(5, 21, 16, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        .text-center .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Flip Card */
+        .flip-card {
+            background: transparent;
+            width: 100%;
+            height: 380px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            padding: 2rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front i, .flip-card-back i {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Stats */
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--border-glow);
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+        }
+
+        .badge-green {
+            background: var(--primary-green);
+            color: #0A1F1A;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        /* Timeline */
+        .career-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .timeline-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 1.8rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-card:hover {
+            transform: translateX(10px);
+            border-color: var(--primary-green);
+        }
+
+        .timeline-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-green);
+            border-radius: 4px;
+        }
+
+        .timeline-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(46, 125, 100, 0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-icon i {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+        }
+
+        .timeline-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-green);
+        }
+
+        .timeline-card h5 {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .timeline-card p {
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        /* Skills */
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--primary-green);
+            border-radius: 10px;
+            width: 0;
+            transition: width 1s ease;
+        }
+
+        /* Card Service */
+        .card-service {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            height: 100%;
+            text-align: center;
+        }
+
+        .card-service:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-green);
+        }
+
+        .card-service i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Social Icons */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(46, 125, 100, 0.15);
+            border-radius: 50%;
+            color: var(--primary-green);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin: 0 0.4rem;
+            border: 1px solid var(--border-glow);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-green);
+            color: #0A1F1A;
+            transform: translateY(-4px);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #25D366;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 5px 30px rgba(37, 211, 102, 0.7); }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-darker);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-glow);
+        }
+
+        .whatsapp-link {
+            color: var(--primary-green);
+            text-decoration: none;
+        }
+
+        .whatsapp-link:hover {
+            color: #25D366;
+        }
+
+        /* Particles Background */
+        .particles-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .navbar { padding: 0.8rem 1rem; }
+            .section { padding: 60px 0; }
+            .flip-card { height: 320px; }
+            .timeline-card:hover { transform: translateX(5px); }
+            .stat-number { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Senior <span>Sabri Dibako</span></a>
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="academic.html">Academic</a></li>
+                    <li class="nav-item"><a class="nav-link" href="journalism.html">Journalism</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="companies.html">Companies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-header">
+        <div class="particles-bg" id="particlesBg"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <h1>About <span>Senior Sabri Dibako</span></h1>
+                    <p class="lead">Journalist, Media Professional, and Sports Analyst dedicated to telling stories that matter</p>
+                    <div class="mt-4">
+                        <a href="#story" class="btn-green me-3">Read My Story</a>
+                        <a href="index.html#contact" class="btn-outline-green">Get in Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Story Section -->
+    <section id="story" class="section">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2 class="section-title">My Journey</h2>
+                    <p class="lead mt-4">From passionate storyteller to award-winning journalist.</p>
+                    <p>I am Senior Sabri Dibako, a passionate journalist and media professional with experience in broadcast and digital journalism. My journey began with a simple belief: every story deserves to be told with integrity and purpose.</p>
+                    <p class="mt-3">I have worked with <strong>Anisa FM</strong> and <strong>No.1 Citizen Newspaper</strong>, gaining extensive experience in broadcast journalism and print media. I also provide online sports analysis and post updates about sports both locally and internationally.</p>
+                    <p class="mt-3">I hold a <strong>Bachelor's Degree in Philosophy</strong> from <strong>Catholic University of Eastern Africa, Nairobi, Kenya</strong>, and a <strong>Master's Degree in Education Management and Planning</strong> from <strong>Nkumba University, Uganda</strong>.</p>
+                    <p class="mt-3">Based in Juba, South Sudan, I continue to serve the media community with dedication and expertise, covering stories that shape our nation and region.</p>
+                    <div class="mt-4">
+                        <div class="d-flex gap-3 flex-wrap">
+                            <div><i class="fas fa-check-circle text-success me-2"></i> 50+ Published Articles</div>
+                            <div><i class="fas fa-check-circle text-success me-2"></i> 15+ Media Outlets</div>
+                            <div><i class="fas fa-check-circle text-success me-2"></i> 8+ Awards</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="flip-card" id="philosophyCard">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-quote-left"></i>
+                                <h3>My Philosophy</h3>
+                                <p class="text-muted">Tap to flip →</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <i class="fas fa-lightbulb"></i>
+                                <h3>Core Belief</h3>
+                                <p>"Journalism is not just about reporting facts—it's about giving voice to the voiceless, holding power accountable, and telling stories that inspire change."</p>
+                                <div class="mt-3">
+                                    <span class="badge-green">Integrity First</span>
+                                    <span class="badge-green ms-2">Truth Matters</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="section-title">Impact & Reach</h2>
+                <p class="lead">Numbers that speak to my dedication</p>
+            </div>
+            <div class="row g-4 mt-4">
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100"><div class="stat-box"><div class="stat-number">50+</div><div>Published Articles</div></div></div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200"><div class="stat-box"><div class="stat-number">15+</div><div>Media Outlets</div></div></div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300"><div class="stat-box"><div class="stat-number">8+</div><div>Industry Awards</div></div></div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400"><div class="stat-box"><div class="stat-number">Master's</div><div>Degree Holder</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Timeline -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="section-title">Career & Academic Journey</h2>
+                <p class="lead">Milestones that shaped my professional path</p>
+            </div>
+            <div class="career-timeline mt-5">
+                <div class="timeline-card" data-aos="fade-right">
+                    <div class="timeline-icon"><i class="fas fa-university"></i></div>
+                    <h4>Bachelor's Degree in Philosophy</h4>
+                    <h5>Catholic University of Eastern Africa, Nairobi, Kenya</h5>
+                    <p>Completed undergraduate studies in Philosophy, developing critical thinking, ethical reasoning, and analytical skills essential for journalism and media work.</p>
+                </div>
+                <div class="timeline-card" data-aos="fade-left">
+                    <div class="timeline-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h4>Master's Degree in Education Management & Planning</h4>
+                    <h5>Nkumba University, Uganda</h5>
+                    <p>Advanced studies focused on educational leadership, strategic planning, and organizational management, enhancing skills in administration and policy development.</p>
+                </div>
+                <div class="timeline-card" data-aos="fade-right">
+                    <div class="timeline-icon"><i class="fas fa-microphone-alt"></i></div>
+                    <h4>Broadcast Journalist</h4>
+                    <h5>Anisa FM</h5>
+                    <p>Gained extensive experience in radio broadcasting, covering regional news, conducting interviews, and developing audience engagement strategies.</p>
+                </div>
+                <div class="timeline-card" data-aos="fade-left">
+                    <div class="timeline-icon"><i class="fas fa-newspaper"></i></div>
+                    <h4>Print Journalist</h4>
+                    <h5>No. 1 Citizen Newspaper</h5>
+                    <p>Developed expertise in print journalism, investigative reporting, feature writing, and editorial content creation for a national publication.</p>
+                </div>
+                <div class="timeline-card" data-aos="fade-right">
+                    <div class="timeline-icon"><i class="fas fa-futbol"></i></div>
+                    <h4>Sports Analyst & Media Consultant</h4>
+                    <h5>Current Focus</h5>
+                    <p>Providing online sports analysis and updates about sports both locally and internationally, combining passion for football with professional media expertise.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="section-title">Professional Skills</h2>
+                <p class="lead">Expertise across media and journalism</p>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-6" data-aos="fade-right">
+                    <div class="skill-item"><div class="skill-name"><span>Investigative Journalism</span><span>95%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div></div>
+                    <div class="skill-item"><div class="skill-name"><span>Broadcast Reporting</span><span>92%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 92%"></div></div></div>
+                    <div class="skill-item"><div class="skill-name"><span>Sports Analysis</span><span>98%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 98%"></div></div></div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="skill-item"><div class="skill-name"><span>Digital Media Production</span><span>88%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 88%"></div></div></div>
+                    <div class="skill-item"><div class="skill-name"><span>Interview & Presentation</span><span>96%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 96%"></div></div></div>
+                    <div class="skill-item"><div class="skill-name"><span>Data Analysis & Research</span><span>90%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beyond Work Section -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="section-title">Beyond Work</h2>
+                <p class="lead">When I'm not in the newsroom</p>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-8 mx-auto" data-aos="zoom-in">
+                    <div class="flip-card" id="footballCard">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-futbol"></i><h3>Football Passion</h3><p class="text-muted">Tap to flip →</p></div>
+                            <div class="flip-card-back"><i class="fas fa-heart"></i><h3>Arsenal Fan</h3><p>When I'm not in the newsroom, you'll find me following football passionately. Football teaches discipline, teamwork, and storytelling — values I bring to my journalism.</p><div class="mt-3"><span class="badge-green">Arsenal Fan Since 2005</span></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5 text-center">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100"><div class="card-service"><i class="fas fa-tv"></i><h4>Match Analysis</h4><p>Regular contributor for post-match analysis on major sports networks</p></div></div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200"><div class="card-service"><i class="fas fa-newspaper"></i><h4>Sports Writing</h4><p>Published articles on Premier League, African football, and tactical analysis</p></div></div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300"><div class="card-service"><i class="fas fa-microphone"></i><h4>Podcast Host</h4><p>"The Offside View" - Weekly football podcast covering local and international games</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="row justify-content-center text-center" data-aos="zoom-in">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Let's Work Together</h2>
+                    <p class="lead">Interested in collaboration, speaking engagements, or media inquiries?</p>
+                    <p class="mb-4">I'm always open to new opportunities and meaningful conversations.</p>
+                    <a href="index.html#contact" class="btn-green btn-lg">Get in Touch Today</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="mb-4">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p><i class="fas fa-phone me-2"></i> <a href="https://wa.me/211920141949" class="whatsapp-link" target="_blank">+211 920 141 949</a> | <i class="fas fa-envelope me-2"></i> dibacosabr@gmail.com</p>
+            <p><i class="fas fa-map-marker-alt me-2"></i> Based in Juba, South Sudan</p>
+            <p>&copy; 2026 Senior Sabri Dibako. All rights reserved.</p>
+            <small>Investigative Journalist | Media Consultant | Storyteller | Voice of Change</small>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/211920141949" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script>
+        AOS.init({ duration: 800, once: false, mirror: true, offset: 50 });
+
+        // Flip Cards
+        document.getElementById('philosophyCard')?.addEventListener('click', function() { this.classList.toggle('flipped'); });
+        document.getElementById('footballCard')?.addEventListener('click', function() { this.classList.toggle('flipped'); });
+
+        // Particles Background
+        function initParticles() {
+            const container = document.querySelector('.particles-bg');
+            if (!container || typeof THREE === 'undefined') return;
+            
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            if (width === 0 || height === 0) return;
+            
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true });
+            renderer.setSize(width, height);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+            
+            const particleCount = 500;
+            const positions = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount; i++) {
+                positions[i*3] = (Math.random() - 0.5) * 25;
+                positions[i*3+1] = (Math.random() - 0.5) * 15;
+                positions[i*3+2] = (Math.random() - 0.5) * 15 - 5;
+            }
+            const particlesGeometry = new THREE.BufferGeometry();
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const particles = new THREE.Points(particlesGeometry, new THREE.PointsMaterial({ color: 0x2E7D64, size: 0.07, transparent: true, opacity: 0.4 }));
+            scene.add(particles);
+            
+            camera.position.z = 8;
+            function animate() {
+                requestAnimationFrame(animate);
+                particles.rotation.y += 0.002;
+                particles.rotation.x += 0.001;
+                renderer.render(scene, camera);
+            }
+            animate();
+            
+            window.addEventListener('resize', () => {
+                const newWidth = container.clientWidth;
+                const newHeight = container.clientHeight;
+                if (newWidth > 0 && newHeight > 0) {
+                    camera.aspect = newWidth / newHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(newWidth, newHeight);
+                }
+            });
+        }
+        setTimeout(initParticles, 200);
+
+        // Hamburger Menu Toggle Animation
+        const toggler = document.querySelector('.navbar-toggler');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        
+        if (toggler) {
+            toggler.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        }
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navbarCollapse.classList.contains('show')) {
+                    toggler.click();
+                    toggler.classList.remove('active');
+                }
+            });
+        });
+
+        // Skill bar animation on scroll
+        const skillBars = document.querySelectorAll('.skill-progress');
+        const observerOptions = { threshold: 0.5 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.style.width;
+                    entry.target.style.width = width;
+                }
+            });
+        }, observerOptions);
+        skillBars.forEach(bar => observer.observe(bar));
+    </script>
+</body>
+</html>
